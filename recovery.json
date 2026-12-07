@@ -1,0 +1,20 @@
+{
+  "repository": "santi020k/homebrew-tap",
+  "default_branch": "main",
+  "local_refs": {
+    "refs/heads/ci/quality-v2-adoption": "9808b258a89a5753dc6a0ea4a8307e529d3454ce",
+    "refs/heads/feat/release-minor-2026-08-21": "c0da2de14c6f0c690dc8487a019dad295d9e54f0",
+    "refs/heads/main": "d1aae4f258dca8956062337a542c6160df8c574d"
+  },
+  "worktrees": [
+    {
+      "name": "Projects/santi020k/homebrew-tap",
+      "branch": "feat/release-minor-2026-08-21",
+      "head": "c0da2de14c6f0c690dc8487a019dad295d9e54f0",
+      "staged_snapshot": null,
+      "working_snapshot": "82614216c59416acdb57d602d91006165702b0aa",
+      "files_changed": 4
+    }
+  ],
+  "stashes": []
+}
