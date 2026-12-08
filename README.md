@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/hero-dark.svg">
-    <img src="docs/assets/readme/hero-light.svg" alt="Santi020k Homebrew Tap — Good tools. One tap." width="1200" height="360">
+    <img src="docs/assets/readme/hero-light.svg" alt="Santi020k Homebrew Tap — Santi020k Terminal and Coolstead, side by side." width="1200" height="440">
   </picture>
 </p>
 

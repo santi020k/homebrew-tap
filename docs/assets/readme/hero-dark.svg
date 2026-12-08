@@ -1,35 +1,48 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="readme-title readme-description">
-  <title id="readme-title">Santi020k Homebrew Tap — Good tools. One tap.</title>
-  <desc id="readme-description">Monochrome artwork with a violet accent, a terminal command, and an illustrated thermal-monitor card.</desc>
-  <!-- Palette and canonical terminal mark follow santi020k-theme/docs/brand-guidelines.md. -->
-  <rect x="1" y="1" width="1198" height="358" rx="24" fill="#0a0a0a" stroke="#333333"/>
-  <path d="M772 32V328" stroke="#333333"/>
-  <svg x="48" y="30" width="38" height="38" viewBox="0 0 128 128" aria-hidden="true">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440" role="img" aria-labelledby="readme-title readme-description">
+  <title id="readme-title">Santi020k Homebrew Tap — One tap. Two tools.</title>
+  <desc id="readme-description">Equal side-by-side cards for Santi020k Terminal and Coolstead, with each project's purpose and independent Homebrew install command.</desc>
+  <!-- Palette and canonical owner mark follow santi020k-theme/docs/brand-guidelines.md. -->
+  <rect x="1" y="1" width="1198" height="438" rx="24" fill="#0a0a0a" stroke="#333333"/>
+  <svg x="48" y="28" width="32" height="32" viewBox="0 0 128 128" aria-hidden="true">
     <rect width="128" height="128" rx="28" fill="#5a0fdb"/>
     <path d="M40 44L64 64L40 84" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M74 84H96" stroke="#ffffff" stroke-width="12" stroke-linecap="round"/>
   </svg>
   <g font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif">
-    <text x="104" y="55" fill="#945df4" font-size="13" font-weight="600" letter-spacing="2">SANTI020K / HOMEBREW</text>
-    <g fill="#dadada" font-size="74" font-weight="700" letter-spacing="-2">
-      <text x="48" y="146">Good tools<tspan fill="#945df4">.</tspan></text>
-      <text x="48" y="226">One tap<tspan fill="#945df4">.</tspan></text>
+    <text x="96" y="50" fill="#945df4" font-size="13" font-weight="600" letter-spacing="2">SANTI020K / HOMEBREW</text>
+    <text x="48" y="128" fill="#dadada" font-size="64" font-weight="700" letter-spacing="-2">One tap<tspan fill="#945df4">.</tspan> Two tools<tspan fill="#945df4">.</tspan></text>
+    <text x="50" y="164" fill="#7e7e7e" font-size="22">Santi020k Terminal and Coolstead. Choose either. Or both.</text>
+    <g id="terminal-card">
+      <rect x="48" y="196" width="536" height="180" rx="18" fill="#141414" stroke="#333333"/>
+      <text x="76" y="225" fill="#7e7e7e" font-size="11" font-weight="600" letter-spacing="1.5">FORMULA / SHELL + THEMES</text>
+      <text x="76" y="263" fill="#dadada" font-size="30" font-weight="700" letter-spacing="-.6">Santi020k Terminal</text>
+      <text x="76" y="289" fill="#7e7e7e" font-size="16">Colors, prompts, and shell integration.</text>
+      <path d="M76 308H556" stroke="#333333"/>
+      <g font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="15">
+        <text x="76" y="335" fill="#dadada">brew install \</text>
+        <text x="76" y="358" fill="#945df4">santi020k/tap/santi020k-terminal</text>
+      </g>
+      <g fill="none" stroke="#945df4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="516" y="215" width="38" height="30" rx="6"/>
+        <path d="M525 224L531 230L525 236M537 236H545"/>
+      </g>
     </g>
-    <text x="50" y="278" fill="#7e7e7e" font-size="22">Terminal themes. Mac thermal monitoring.</text>
-    <text x="50" y="323" fill="#7e7e7e" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="14">brew tap santi020k/tap</text>
-    <rect x="812" y="64" width="338" height="112" rx="16" fill="#141414" stroke="#333333"/>
-    <path d="M813 98H1149" stroke="#333333"/>
-    <g fill="#7e7e7e"><circle cx="835" cy="81" r="3"/><circle cx="849" cy="81" r="3"/><circle cx="863" cy="81" r="3"/></g>
-    <text x="888" y="85" fill="#7e7e7e" font-size="11" letter-spacing="1">TERMINAL</text>
-    <g font-family="ui-monospace, SFMono-Regular, Consolas, monospace">
-      <text x="834" y="128" fill="#dadada" font-size="14">> brew install</text>
-      <text x="834" y="154" fill="#945df4" font-size="17">santi020k-terminal</text>
+    <g id="coolstead-card">
+      <rect x="616" y="196" width="536" height="180" rx="18" fill="#141414" stroke="#333333"/>
+      <text x="644" y="225" fill="#7e7e7e" font-size="11" font-weight="600" letter-spacing="1.5">CASK / macOS THERMALS</text>
+      <text x="644" y="263" fill="#dadada" font-size="30" font-weight="700" letter-spacing="-.6">Coolstead</text>
+      <text x="644" y="289" fill="#7e7e7e" font-size="16">Thermal monitoring. Optional fan control.</text>
+      <path d="M644 308H1124" stroke="#333333"/>
+      <g font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="15">
+        <text x="644" y="335" fill="#dadada">brew install --cask \</text>
+        <text x="644" y="358" fill="#945df4">santi020k/tap/coolstead</text>
+      </g>
+      <g fill="none" stroke="#945df4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M1104 219A5 5 0 0 1 1114 219V232A10 10 0 1 1 1104 232ZM1109 224V239"/>
+        <circle cx="1109" cy="239" r="3" fill="#945df4" stroke="none"/>
+      </g>
     </g>
-    <rect x="812" y="196" width="338" height="104" rx="16" fill="#141414" stroke="#333333"/>
-    <text x="834" y="223" fill="#dadada" font-size="14" font-weight="600">Coolstead</text>
-    <text x="1128" y="223" text-anchor="end" fill="#7e7e7e" font-size="11">macOS</text>
-    <path d="M834 278H1128" stroke="#333333"/>
-    <path d="M834 267L864 267L894 253L924 261L954 242L984 252L1014 247L1044 260L1074 248L1104 252L1128 245" fill="none" stroke="#945df4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="1128" cy="245" r="4" fill="#945df4"/>
+    <text x="50" y="414" fill="#7e7e7e" font-size="14">Independent installs. Shared tap.</text>
+    <text x="1150" y="414" text-anchor="end" fill="#7e7e7e" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="14">brew tap santi020k/tap</text>
   </g>
 </svg>
