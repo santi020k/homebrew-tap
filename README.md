@@ -78,9 +78,11 @@ Your active font and terminal settings determine the final rendering._
 
 After [installing the formula](#quick-install), run `santi020k-terminal configure`.
 The guided setup lets you choose your shell, prompt preset, terminal, and palette.
-Homebrew installs the CLI and dependencies; **you opt in to shell changes with
-`configure` or `install`**. Existing managed Zsh and prompt files are backed up,
-and the rest of your shell rc file is preserved.
+Homebrew installs the CLI and dependencies without editing your shell rc file.
+Run **`configure` or `install`** when you are ready to apply shell integration.
+Existing managed Zsh and prompt files are backed up, and the rest of your shell
+rc file is preserved. The repair command also applies shell changes; see the
+warning under [Troubleshooting](#troubleshooting) before using it.
 
 
 **Finish the font setup.** For the rich prompt, install the recommended Nerd Font:
@@ -198,9 +200,12 @@ brew uninstall --cask santi020k/tap/coolstead
   packages just to suppress a warning.
 - **Boxes or broken prompt icons:** select the Nerd Font in the active terminal
   profile, including a separate non-ASCII font override if enabled.
-- **Insecure Zsh completion paths:** run `santi020k-terminal doctor`, then
-  `santi020k-terminal doctor --fix` to review targeted, consent-based repairs. Do
-  not recursively change Homebrew permissions or disable completion security.
+- **Insecure Zsh completion paths:** run `santi020k-terminal doctor` to inspect
+  permissions without changing configuration. `santi020k-terminal doctor --fix`
+  offers targeted, consent-based permission repairs, but **also refreshes managed
+  Zsh configuration and may create or append a source line to `.zshrc`, even for
+  a Bash or Fish setup**. Review those shell changes before using repair. Do not
+  recursively change Homebrew permissions or disable completion security.
 - **Coolstead fan control is unavailable:** monitoring does not require fan-control
   access. Fan control is optional, needs administrator approval, and depends on
   your Mac's hardware support; follow the app's setup instructions.
