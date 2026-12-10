@@ -11,7 +11,7 @@ cask "doppel" do
   homepage "https://doppel.santi020k.com/"
 
   depends_on arch: :arm64
-  depends_on macos: ">= :sonoma"
+  depends_on macos: :sonoma
 
   app "Doppel.app"
   binary "#{appdir}/Doppel.app/Contents/Helpers/doppel-cli", target: "doppel"
