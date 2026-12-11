@@ -2,8 +2,8 @@
 # frozen_string_literal: true
 
 cask "doppel" do
-  version "0.2.0"
-  sha256 "d7d98f7b4b744e39de9898b8b8d6167d8a1f2e579fbb5309ecd62b0ecc0fc75b"
+  version "0.3.0"
+  sha256 "55c6e3a9d0d2b6da23dbfe28ec6e52600cc1481109adc6e4a236c1bd1ebe0c6f"
 
   url "https://github.com/santi020k/doppel-releases/releases/download/v#{version}/Doppel-#{version}.zip"
   name "Doppel"
