@@ -1,13 +1,6 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/hero-dark.svg">
-    <img src="docs/assets/readme/hero-light.svg" alt="Santi020k Homebrew Tap — Santi020k Terminal and Coolstead, side by side." width="1200" height="440">
-  </picture>
-</p>
-
 <h1 align="center">Santi020k Homebrew Tap</h1>
 
-<p align="center">Santi020k Terminal and Coolstead. Two tools. One Homebrew tap.</p>
+<p align="center">Homebrew packages for apps and developer tools by Santiago Molina.</p>
 
 <p align="center">
   <a href="https://brew.sh"><img src="https://img.shields.io/badge/Homebrew-santi020k%2Ftap-945df4?style=flat-square&logo=homebrew&logoColor=white" alt="Homebrew tap: santi020k/tap"></a>
@@ -22,6 +15,7 @@
   <a href="#quick-install">Quick install</a> ·
   <a href="#santi020k-terminal">Terminal</a> ·
   <a href="#coolstead">Coolstead</a> ·
+  <a href="#doppel">Doppel</a> ·
   <a href="#keep-it-current">Updates</a> ·
   <a href="#troubleshooting">Troubleshooting</a> ·
   <a href="#development">Contributing</a>
@@ -33,27 +27,19 @@
 | --- | --- | --- |
 | **[Santi020k Terminal](https://theme.santi020k.com/terminal/)** | Monochrome terminal colors, violet accents, Starship prompts, and managed shell integration. | [`santi020k-terminal`](Formula/santi020k-terminal.rb) · formula |
 | **[Coolstead](https://coolstead.santi020k.com/)** | A signed and notarized native macOS thermal monitor with conservative fan control. | [`coolstead`](Casks/coolstead.rb) · cask |
-
-Start with [Homebrew](https://brew.sh) installed. Install either tool independently;
-there is no need to install both. This is the shared tap for both projects, not a
-terminal-only distribution.
+| **[Doppel](https://doppel.santi020k.com/)** | Separate profiles for Mac apps, each with its own name and Dock badge. | [`doppel`](Casks/doppel.rb) · cask |
 
 ## Quick install
 
-Add the shared tap once:
+Install [Homebrew](https://brew.sh), then run `brew tap santi020k/tap` once. Choose the package you want:
 
-```sh
-brew tap santi020k/tap
-```
+| Package | Install command |
+| --- | --- |
+| Santi020k Terminal | `brew install santi020k/tap/santi020k-terminal` |
+| Coolstead | `brew install --cask santi020k/tap/coolstead` |
+| Doppel | `brew install --cask santi020k/tap/doppel` |
 
-Then choose your tool:
-
-| Step | Santi020k Terminal · formula | Coolstead · macOS cask |
-| --- | --- | --- |
-| **Review the package** | [Terminal formula](Formula/santi020k-terminal.rb) | [Coolstead cask](Casks/coolstead.rb) |
-| **Trust only that package** | `brew trust --formula santi020k/tap/santi020k-terminal` | `brew trust --cask santi020k/tap/coolstead` |
-| **Install** | `brew install santi020k/tap/santi020k-terminal` | `brew install --cask santi020k/tap/coolstead` |
-| **Get started** | Run `santi020k-terminal configure`. | Open **Coolstead** from Applications. |
+If Homebrew asks you to trust a package, use `brew trust --cask santi020k/tap/<name>` for an app or `brew trust --formula santi020k/tap/<name>` for a formula.
 
 > **About trust:** Current Homebrew versions require explicit approval before
 > loading third-party packaging code. Review the package you plan to install,
@@ -154,6 +140,12 @@ ID signature and notarization when it opens.
 [Releases and downloads](https://github.com/santi020k/coolstead-releases/releases/latest) ·
 [Release integrity and safety](https://github.com/santi020k/coolstead-releases#safety)
 
+## Doppel
+
+On Apple silicon Macs running macOS 14 or later, the cask installs Doppel.app and the `doppel` CLI. Open **New doppel** to give an installed app a profile name and badge, or run `doppel help` for command-line options.
+
+[User guide](https://doppel.santi020k.com/guide/) · [Mac releases](https://github.com/santi020k/doppel-releases/releases/latest)
+
 ## Keep it current
 
 Update Homebrew's metadata:
@@ -168,6 +160,7 @@ Then upgrade only the tool you use:
 | --- | --- |
 | Terminal CLI and assets | `brew upgrade santi020k/tap/santi020k-terminal` |
 | Coolstead app | `brew upgrade --cask santi020k/tap/coolstead` |
+| Doppel app and CLI | `brew upgrade --cask santi020k/tap/doppel` |
 
 After a terminal upgrade, refresh your managed shell setup with
 `santi020k-terminal install zsh`. Substitute `bash`, `fish`, or `all` to match your
@@ -235,8 +228,7 @@ public binaries live in
 [santi020k/coolstead-releases](https://github.com/santi020k/coolstead-releases).
 This repository contains only Homebrew packaging metadata.
 
-`Formula/santi020k-terminal.rb` and `Casks/coolstead.rb` are generated and
-updated by their product release workflows. Do not duplicate product source in
+Product release workflows maintain the packages in `Formula/` and `Casks/`. When adding a product, link its package in the catalog and include its install and upgrade commands above. Do not duplicate product source in
 this repository. Before proposing manual packaging changes, run `brew style`
 and the relevant strict `brew audit` command.
 
