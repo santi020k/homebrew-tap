@@ -5,8 +5,8 @@
 class Santi020kTerminal < Formula
   desc "Terminal colors, Starship prompt, and curated shell setup"
   homepage "https://terminal.santi020k.com"
-  url "https://github.com/santi020k/santi020k-theme/releases/download/santi020k-terminal-v1.1.1/santi020k-terminal-1.1.1.tar.gz"
-  sha256 "93eee0dc8d2ac9fe0a6c38f6f839dc3b6e92e0a1aca622285e07873f13a61e2b"
+  url "https://github.com/santi020k/santi020k-theme/releases/download/santi020k-terminal-v5.0.0/santi020k-terminal-5.0.0.tar.gz"
+  sha256 "2de69fa1e441a069cc8079faefe5c3d9fd876224dd5791ea9761150b735f739a"
   license "MIT"
 
   depends_on "bat"
