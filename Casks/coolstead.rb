@@ -2,8 +2,8 @@
 # frozen_string_literal: true
 
 cask "coolstead" do
-  version "2.0.2"
-  sha256 "a42153e18c618a668353f10b5ebee4b28949e2f81801ee423161e36465982d9e"
+  version "2.0.3"
+  sha256 "4fd416f95b6f747b04b7615a78ea76c5a10ad62c579e612fb055fd240e22b1de"
 
   url "https://github.com/santi020k/coolstead-releases/releases/download/v#{version}/Coolstead-#{version}.dmg"
   name "Coolstead"
