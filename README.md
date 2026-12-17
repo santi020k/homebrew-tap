@@ -16,6 +16,7 @@
   <a href="#santi020k-terminal">Terminal</a> ·
   <a href="#coolstead">Coolstead</a> ·
   <a href="#doppel">Doppel</a> ·
+  <a href="#tilde">tilde</a> ·
   <a href="#keep-it-current">Updates</a> ·
   <a href="#troubleshooting">Troubleshooting</a> ·
   <a href="#development">Contributing</a>
@@ -28,6 +29,7 @@
 | **[Santi020k Terminal](https://theme.santi020k.com/terminal/)** | Monochrome terminal colors, violet accents, Starship prompts, and managed shell integration. | [`santi020k-terminal`](Formula/santi020k-terminal.rb) · formula |
 | **[Coolstead](https://coolstead.santi020k.com/)** | A signed and notarized native macOS thermal monitor with conservative fan control. | [`coolstead`](Casks/coolstead.rb) · cask |
 | **[Doppel](https://doppel.santi020k.com/)** | Separate profiles for Mac apps, each with its own name and Dock badge. | [`doppel`](Casks/doppel.rb) · cask |
+| **[tilde](https://tilde.santi020k.com/)** | A fast spell checker for source code and documentation, for macOS and Linux. | [`tilde`](Formula/tilde.rb) · formula |
 
 ## Quick install
 
@@ -38,6 +40,7 @@ Install [Homebrew](https://brew.sh), then run `brew tap santi020k/tap` once. Cho
 | Santi020k Terminal | `brew install santi020k/tap/santi020k-terminal` |
 | Coolstead | `brew install --cask santi020k/tap/coolstead` |
 | Doppel | `brew install --cask santi020k/tap/doppel` |
+| tilde | `brew install santi020k/tap/tilde` |
 
 If Homebrew asks you to trust a package, use `brew trust --cask santi020k/tap/<name>` for an app or `brew trust --formula santi020k/tap/<name>` for a formula.
 
@@ -146,6 +149,14 @@ On Apple silicon Macs running macOS 14 or later, the cask installs Doppel.app an
 
 [User guide](https://doppel.santi020k.com/guide/) · [Mac releases](https://github.com/santi020k/doppel-releases/releases/latest)
 
+## tilde
+
+A spell checker for source code and documentation, on macOS and Linux, on arm64
+and x64. The formula installs the `tilde` binary from the official GitHub release
+of its platform and verifies its SHA-256 digest. Run `tilde check` in a project.
+
+[Documentation](https://tilde.santi020k.com/docs/) · [Releases](https://github.com/santi020k/tilde/releases/latest)
+
 ## Keep it current
 
 Update Homebrew's metadata:
@@ -161,6 +172,7 @@ Then upgrade only the tool you use:
 | Terminal CLI and assets | `brew upgrade santi020k/tap/santi020k-terminal` |
 | Coolstead app | `brew upgrade --cask santi020k/tap/coolstead` |
 | Doppel app and CLI | `brew upgrade --cask santi020k/tap/doppel` |
+| tilde | `brew upgrade santi020k/tap/tilde` |
 
 After a terminal upgrade, refresh your managed shell setup with
 `santi020k-terminal install zsh`. Substitute `bash`, `fish`, or `all` to match your
@@ -243,9 +255,11 @@ Run `python3 -m unittest discover -s scripts -p 'test_*.py'` and
 Run `python3 scripts/quality_impact_test.py` with Quality 2 on `PATH` to exercise
 the committed shadow policy.
 The checks compile Ruby syntax without evaluating packaging code and enforce a
-literal SHA-256 plus a matching, versioned Santiago-owned GitHub release asset
-URL. They do not download archives, install software, verify notarization, or
-replace the strict Homebrew audits required for packaging changes.
+literal SHA-256 for each versioned Santiago-owned GitHub release asset URL. A
+formula may download one asset for each platform; every URL must come from the
+same release, and an asset filename that names a version must name that one.
+They do not download archives, install software, verify notarization, or replace
+the strict Homebrew audits required for packaging changes.
 
 Pull requests validate only changed existing formula/cask files. Renames,
 deletions, shared tooling, unknown inputs and missing history broaden to all

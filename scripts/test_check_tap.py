@@ -33,6 +33,24 @@ class TapChecks(unittest.TestCase):
             with self.subTest(source=bad[:30]), self.assertRaises(ValueError):
                 validate_identity(bad)
 
+    def test_platform_identities(self):
+        release = "https://github.com/santi020k/tilde/releases/download/v0.5.0/"
+        blocks = []
+        for index, target in enumerate(("aarch64-apple-darwin", "x86_64-apple-darwin",
+                                        "aarch64-unknown-linux-gnu", "x86_64-unknown-linux-gnu")):
+            blocks.append('    on_arm do\n      url "' + release + "tilde-" + target + '.tar.gz"\n'
+                          '      sha256 "' + str(index) * 64 + '"\n    end')
+        text = "\n".join(blocks)
+        validate_identity(text)
+        for bad in (text.replace('      sha256 "' + "1" * 64 + '"\n', ""),
+                    text.replace("sha256", "sha", 1),
+                    text.replace("v0.5.0/tilde-x86_64-apple-darwin", "v0.4.0/tilde-x86_64-apple-darwin"),
+                    text.replace("tilde-x86_64-apple-darwin", "tilde-0.4.0-x86_64-apple-darwin"),
+                    text.replace("santi020k/tilde/releases/download/v0.5.0/tilde-aarch64-unknown",
+                                 "untrusted/tilde/releases/download/v0.5.0/tilde-aarch64-unknown")):
+            with self.subTest(source=bad[-60:]), self.assertRaises(ValueError):
+                validate_identity(bad)
+
     def test_selection(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

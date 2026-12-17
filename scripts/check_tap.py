@@ -39,13 +39,20 @@ def select(root, base=None, head="HEAD"):
 
 
 def validate_identity(text):
+    # A package downloads one asset, or one for each platform in on_macos/on_linux and on_arm/on_intel
+    # blocks; each has its own literal digest, and all come from the same release.
     checksums = re.findall(r'^\s*sha256 "([^"]+)"\s*$', text, re.MULTILINE)
     urls = re.findall(r'^\s*url "([^"]+)"\s*$', text, re.MULTILINE)
-    if len(checksums) != 1 or not re.fullmatch(r"[a-f0-9]{64}", checksums[0]):
-        raise ValueError("Expected one literal SHA-256 digest")
-    if len(urls) != 1:
-        raise ValueError("Expected one versioned upstream URL")
-    url = urls[0]
+    if not checksums or not all(re.fullmatch(r"[a-f0-9]{64}", checksum) for checksum in checksums):
+        raise ValueError("Expected literal SHA-256 digests")
+    if len(urls) != len(checksums):
+        raise ValueError("Expected one versioned upstream URL for each SHA-256 digest")
+    if len({validate_url(url, text) for url in urls}) != 1:
+        raise ValueError("Every upstream URL must come from the same release version")
+
+
+def validate_url(url, text):
+    """Check one asset URL and return the release version that its tag names."""
     if "#{version}" in url:
         versions = re.findall(r'^\s*version "([0-9]+\.[0-9]+\.[0-9]+)"\s*$', text, re.MULTILINE)
         if len(versions) != 1:
@@ -58,8 +65,11 @@ def validate_identity(text):
         raise ValueError("Expected an immutable versioned santi020k GitHub release asset URL")
     version = re.search(r"([0-9]+\.[0-9]+\.[0-9]+)/", parsed.path).group(1)
     filename = parsed.path.rsplit("/", 1)[1]
-    if not re.search(r"(?<![0-9.])" + re.escape(version) + r"(?![0-9]|\.[0-9])", filename):
-        raise ValueError("Asset filename must identify the same release version")
+    # The tag names the version. A filename may leave it out, like tilde-aarch64-apple-darwin.tar.gz,
+    # but a version that it names must be the same one.
+    if any(named != version for named in re.findall(r"(?<![0-9.])[0-9]+(?:\.[0-9]+)+", filename)):
+        raise ValueError("Asset filename must not name another release version")
+    return version
 
 
 def check(root, path):
