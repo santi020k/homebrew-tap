@@ -32,6 +32,17 @@ curl --proto '=https' --tlsv1.2 -fsSL \
 CI installs the same release through `.github/actions/setup-quality`, which
 reads `.quality-version`, so changing that file upgrades every job.
 
+`quality check` also checks spelling with
+[Tilde](https://github.com/santi020k/tilde) 1.1.0, which needs no Node.js:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/santi020k/tilde/v1.1.0/install.sh \
+  | sh -s -- santi020k/tilde v1.1.0
+```
+
+Accept a product or tool name with `tilde ignore <word>`, which adds it to
+`tilde.toml`. CI installs the same release with Tilde's Action.
+
 Run `python3 -m unittest discover -s scripts -p 'test_*.py'` and
 `python3 scripts/check_tap.py` locally, or run `quality check`.
 Run `python3 scripts/quality_impact_test.py` with Quality on `PATH` to exercise

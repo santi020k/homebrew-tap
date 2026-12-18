@@ -1,6 +1,10 @@
 # yaml-language-server: $schema=https://quality.santi020k.com/quality.schema.json
 version: 1
 output: pretty
+tools:
+  tilde:
+    enabled: true
+    required: true
 tasks:
   tap:
     name: Validate packaging syntax and upstream identity

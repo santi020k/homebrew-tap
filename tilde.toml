@@ -1,0 +1,15 @@
+# Spelling policy for Tilde, which quality check runs on every tracked text file.
+# Accept a project word with `tilde ignore <word>`, or `tilde: ignore <word>` in one file.
+words = [
+    "appdir",
+    "commitprompt",
+    "compaudit",
+    "compinit",
+    "coolstead",
+    "doppel",
+    "pkgshare",
+    "santi",
+    "sonoma",
+    "testpath",
+    "zdotdir",
+]

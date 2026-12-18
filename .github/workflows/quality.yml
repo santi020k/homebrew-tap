@@ -26,6 +26,11 @@ jobs:
           persist-credentials: false
       - name: Set up Quality
         uses: ./.github/actions/setup-quality
+      # Installs the checksum-verified Tilde release and leaves the check to Quality.
+      - name: Set up Tilde
+        uses: santi020k/tilde@06ea6cd9dba551187af7b150ece83ed80ea2006a # v1.1.0
+        with:
+          args: ""
       # Offline: fails on an outdated, incompatible or deprecated santi020k tool, or on
       # missing setup. It compares the repository with the versions this Quality recommends.
       - name: Check santi020k tool versions
