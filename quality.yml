@@ -2,6 +2,9 @@
 version: 1
 output: pretty
 tools:
+  actionlint:
+    enabled: true
+    required: true
   tilde:
     enabled: true
     required: true

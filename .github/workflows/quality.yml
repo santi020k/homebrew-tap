@@ -31,6 +31,10 @@ jobs:
         uses: santi020k/tilde@06ea6cd9dba551187af7b150ece83ed80ea2006a # v1.1.0
         with:
           args: ""
+      - name: Install actionlint
+        run: |
+          go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
       # Offline: fails on an outdated, incompatible or deprecated santi020k tool, or on
       # missing setup. It compares the repository with the versions this Quality recommends.
       - name: Check santi020k tool versions

@@ -41,7 +41,10 @@ curl -fsSL https://raw.githubusercontent.com/santi020k/tilde/v1.1.0/install.sh \
 ```
 
 Accept a product or tool name with `tilde ignore <word>`, which adds it to
-`tilde.toml`. CI installs the same release with Tilde's Action.
+`tilde.toml`. CI installs the same release with Tilde's Action. Workflow and
+Action changes are linted with [actionlint](https://github.com/rhysd/actionlint)
+1.7.12 (`brew install actionlint` or
+`go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.12`).
 
 Run `python3 -m unittest discover -s scripts -p 'test_*.py'` and
 `python3 scripts/check_tap.py` locally, or run `quality check`.
