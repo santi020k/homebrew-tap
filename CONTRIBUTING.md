@@ -73,12 +73,15 @@ changing published asset identities or formula/cask versions.
 
 ## Commit hooks
 
-The existing Quality-managed `commit-msg` hook delegates to
-[`@santi020k/commitprompt`](https://www.npmjs.com/package/@santi020k/commitprompt)
-1.1.0, using its standard Conventional Commit rules. Contributors who commit need
-Node.js 22.18 or newer and `commitprompt` on `PATH` (for example,
-`npm install --global @santi020k/commitprompt@1.1.0`); an existing installation is
-sufficient. This is a developer CLI prerequisite, not an application dependency
-or a new package-manager stack for the tap. The `pre-push` hook runs the complete
-`quality check` gate. Missing tools and invalid commit messages fail explicitly;
-never bypass the hooks. Ruby/Python validation itself does not require Node.js.
+Commit messages follow Conventional Commits, with the standard rules in
+`.commitlintrc.json`. Run `quality hooks install` once: the `commit-msg` hook
+runs `quality commit check`, which reads those rules without Node.js, and the
+`pre-push` hook runs the complete `quality check` gate. Missing tools and
+invalid commit messages fail explicitly; never bypass the hooks.
+
+Pull requests are squash-merged, so their titles follow the same rules; the PR
+title workflow checks them with the rules from the base branch. To have
+[Commitprompt](https://commitprompt.santi020k.com) 2.0.0 write a message from
+the staged changes, run `npx @santi020k/commitprompt@2.0.0` (Node.js 22.18 or
+newer). It is optional and reads the same `.commitlintrc.json`. Ruby/Python
+validation itself does not require Node.js.

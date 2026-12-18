@@ -27,8 +27,8 @@ hooks:
   commit-msg:
     steps:
       - name: Validate commit message
-        command: commitprompt
-        args: [validate, --input]
+        command: quality
+        args: [commit, check]
         pass_hook_args: true
   pre-push:
     steps:

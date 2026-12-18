@@ -1,0 +1,44 @@
+name: PR title
+
+on:
+  pull_request:
+    types: [edited, opened, reopened, synchronize]
+
+concurrency:
+  group: pr-title-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  title:
+    name: Lint PR title
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      # The commit rules come from the base branch, so a pull request cannot loosen the
+      # rules for its own title, and no code from it runs.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            /.commitlintrc*
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      # The squash commit takes the title, so it follows the same rules as the commit-msg
+      # hook. The latest published Quality 4 checks it, as Quality's own workflow does,
+      # because the base branch may still pin a release without `quality commit check`.
+      - name: Validate pull request title
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          # `--message=` keeps a title that starts with "-" from being read as an option.
+          if ! npm exec --yes --package @santi020k/quality@4 -- quality commit check --message="$PR_TITLE"; then
+            echo "::error::Use a Conventional Commit title, for example: chore: update coolstead to 2.0.5"
+            exit 1
+          fi
