@@ -41,12 +41,13 @@ literal SHA-256 plus a matching, versioned Santiago-owned GitHub release asset
 URL. They do not download archives, install software, verify notarization, or
 replace the strict Homebrew audits required for packaging changes.
 
-Pull requests validate only changed existing formula/cask files. Renames,
-deletions, shared tooling, unknown inputs and missing history broaden to all
-remaining packaging sources. README/license-only changes still run regression
-fixtures. Pushes to main and manual validation always run the full tap check.
-Independent files are checked with at most two concurrent Ruby processes; no
-persistent cache can hide changed checksums or upstream metadata.
+CI runs `quality stack check` and `quality check`. A pull request checks only
+what changed since its base: the packaging task runs when a formula, cask or
+`scripts/check_tap.py` changes, and the fixtures when packaging or `scripts/`
+changes. A change to `quality.yml` runs everything. Release branches, pushes to
+main and manual runs check the whole tap. Locally, Quality reuses a task's last
+pass while its declared inputs are unchanged; CI starts without that cache, so
+a changed checksum or upstream URL is always checked again.
 
 Quality's conservative impact graph records shadow plans alongside these
 checks; it does not execute the graph or bypass the full publication gates.

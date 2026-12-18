@@ -7,14 +7,14 @@ tasks:
     command: python3
     args: [scripts/check_tap.py]
     required: true
-    extensions: [rb, py]
+    inputs: [Formula/, Casks/, scripts/check_tap.py]
     parser: generic
   fixtures:
     name: Validate conservative selection and identity failures
     command: python3
     args: [-m, unittest, discover, -s, scripts, -p, "test_*.py"]
     required: true
-    extensions: [rb, py]
+    inputs: [Formula/, Casks/, scripts/]
     parser: generic
 hooks:
   commit-msg:

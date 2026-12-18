@@ -72,8 +72,8 @@ class TapChecks(unittest.TestCase):
         script = workflow.split("          for result in ")[-1]
         script = "for result in " + script
         for value in ("success", "failure", "cancelled", "skipped", ""):
-            for name in ("PACKAGING", "IMPACT"):
-                env = {**os.environ, "PACKAGING": "success", "IMPACT": "success", name: value}
+            for name in ("CHECKS", "IMPACT"):
+                env = {**os.environ, "CHECKS": "success", "IMPACT": "success", name: value}
                 result = subprocess.run(["bash", "-e", "-c", script], env=env, capture_output=True)
                 self.assertEqual(result.returncode == 0, value == "success")
 

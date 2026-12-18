@@ -9,27 +9,32 @@ permissions:
 concurrency:
   group: tap-quality-${{ github.ref }}
   cancel-in-progress: true
+env:
+  # Pull requests check what changed since their base. Release branches, pushes to main
+  # and manual runs check everything.
+  BASE: ${{ github.event.pull_request.base.sha }}
+  FULL: ${{ github.event_name != 'pull_request' || startsWith(github.head_ref, 'release/') }}
 jobs:
-  packaging:
-    name: Packaging validation
+  checks:
+    name: Quality checks
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Test selection and identity failures
-        run: python3 -m unittest discover -s scripts -p 'test_*.py'
-      - name: Validate affected packaging sources
-        env:
-          BASE: ${{ github.event.pull_request.base.sha }}
-          BRANCH: ${{ github.head_ref }}
+      - name: Set up Quality
+        uses: ./.github/actions/setup-quality
+      # Offline: fails on an outdated, incompatible or deprecated santi020k tool, or on
+      # missing setup. It compares the repository with the versions this Quality recommends.
+      - name: Check santi020k tool versions
+        run: quality stack check
+      - name: Check the repository
         run: |
-          args=()
-          if [[ "$GITHUB_EVENT_NAME" == pull_request && -n "$BASE" && "$BRANCH" != release/* ]]; then
-            args=(--base "$BASE" --head HEAD)
-          fi
-          python3 scripts/check_tap.py "${args[@]}"
+          scope=(--changed "$BASE")
+          if [[ "$FULL" == true || -z "$BASE" ]]; then scope=(); fi
+          quality check --format github --require-checks "${scope[@]}"
   impact:
     name: Quality impact plan
     runs-on: ubuntu-latest
@@ -43,26 +48,23 @@ jobs:
       - name: Verify committed policy fixtures
         run: python3 scripts/quality_impact_test.py
       - name: Record conservative committed-source plan
-        env:
-          BASE: ${{ github.event.pull_request.base.sha }}
-          BRANCH: ${{ github.head_ref }}
         run: |
           args=(--full)
-          if [[ "$GITHUB_EVENT_NAME" == pull_request && -n "$BASE" && "$BRANCH" != release/* ]]; then
+          if [[ "$FULL" != true && -n "$BASE" ]]; then
             args=(--base "$BASE" --head HEAD --comparison merge-base)
           fi
           quality impact plan "${args[@]}" --format json >> "$GITHUB_STEP_SUMMARY"
   gate:
     name: Required checks
     if: always()
-    needs: [packaging, impact]
+    needs: [checks, impact]
     runs-on: ubuntu-latest
     steps:
       - name: Require both checks
         env:
-          PACKAGING: ${{ needs.packaging.result }}
+          CHECKS: ${{ needs.checks.result }}
           IMPACT: ${{ needs.impact.result }}
         run: |
-          for result in "$PACKAGING" "$IMPACT"; do
+          for result in "$CHECKS" "$IMPACT"; do
             [[ "$result" == success ]] || exit 1
           done
