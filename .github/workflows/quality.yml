@@ -14,7 +14,7 @@ jobs:
     name: Packaging validation
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -31,18 +31,15 @@ jobs:
           fi
           python3 scripts/check_tap.py "${args[@]}"
   impact:
-    name: Quality v2 shadow plan
+    name: Quality impact plan
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Install pinned Quality
-        run: |
-          curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/santi020k/quality/ff490e9efbd5fdfbdb1e6c404f1741d04c57f585/install.sh -o "$RUNNER_TEMP/install-quality.sh"
-          QUALITY_INSTALL_DIR="$RUNNER_TEMP/quality-bin" sh "$RUNNER_TEMP/install-quality.sh" santi020k/quality v2.0.0
-          echo "$RUNNER_TEMP/quality-bin" >> "$GITHUB_PATH"
+      - name: Set up Quality
+        uses: ./.github/actions/setup-quality
       - name: Verify committed policy fixtures
         run: python3 scripts/quality_impact_test.py
       - name: Record conservative committed-source plan

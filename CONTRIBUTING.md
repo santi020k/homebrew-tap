@@ -17,15 +17,24 @@ the README with its install command and add it to the upgrade commands. Do not
 duplicate product source in this repository. Before proposing manual packaging
 changes, run `brew style` and the relevant strict `brew audit` command.
 
-## Quality v2 validation
+## Quality 4 validation
 
 This tap is unversioned: tooling changes target `main` through the normal pull
-request workflow, not a new application release. Quality is pinned to 2.0.0 in
-`.quality-version`; the installer uses its immutable release revision.
+request workflow, not a new application release. Quality is pinned to 4.0.1 in
+`.quality-version`. Install that release with:
+
+```sh
+curl --proto '=https' --tlsv1.2 -fsSL \
+  https://raw.githubusercontent.com/santi020k/quality/v4.0.1/install.sh \
+  | sh -s -- santi020k/quality v4.0.1
+```
+
+CI installs the same release through `.github/actions/setup-quality`, which
+reads `.quality-version`, so changing that file upgrades every job.
 
 Run `python3 -m unittest discover -s scripts -p 'test_*.py'` and
-`python3 scripts/check_tap.py` locally, or run `quality check` with Quality 2.
-Run `python3 scripts/quality_impact_test.py` with Quality 2 on `PATH` to exercise
+`python3 scripts/check_tap.py` locally, or run `quality check`.
+Run `python3 scripts/quality_impact_test.py` with Quality on `PATH` to exercise
 the committed shadow policy.
 The checks compile Ruby syntax without evaluating packaging code and enforce a
 literal SHA-256 plus a matching, versioned Santiago-owned GitHub release asset
