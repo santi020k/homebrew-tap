@@ -24,6 +24,11 @@ tasks:
     inputs: [Formula/, Casks/, scripts/]
     parser: generic
 hooks:
+  pre-commit:
+    steps:
+      - name: Check changed files
+        command: quality
+        args: [check, --changed]
   commit-msg:
     steps:
       - name: Validate commit message

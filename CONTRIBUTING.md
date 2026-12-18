@@ -74,7 +74,8 @@ changing published asset identities or formula/cask versions.
 ## Commit hooks
 
 Commit messages follow Conventional Commits, with the standard rules in
-`.commitlintrc.json`. Run `quality hooks install` once: the `commit-msg` hook
+`.commitlintrc.json`. Run `quality hooks install` once: the `pre-commit` hook
+runs `quality check --changed` on your local changes, the `commit-msg` hook
 runs `quality commit check`, which reads those rules without Node.js, and the
 `pre-push` hook runs the complete `quality check` gate. Missing tools and
 invalid commit messages fail explicitly; never bypass the hooks.
