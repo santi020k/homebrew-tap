@@ -29,7 +29,8 @@ class ImpactPolicy(unittest.TestCase):
             git("add", ".")
             git("commit", "-qm", "policy")
             for path, expected in (("Formula/a.rb", ["formulae"]), ("Casks/a.rb", ["casks"]),
-                                   ("scripts/change.py", ["casks", "formulae"]),
+                                   ("templates/a.rb.in", ["casks"]), ("README.md", []),
+                                   ("docs/a.md", []), ("scripts/change.py", ["casks", "formulae"]),
                                    ("unknown", ["casks", "formulae"])):
                 base = git("rev-parse", "HEAD")
                 file = root / path

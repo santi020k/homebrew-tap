@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "global_inputs": [".github/", "scripts/", "quality.yml", "quality-impact.json", ".quality-version"],
-  "ignored_inputs": [],
+  "ignored_inputs": [".commitlintrc.json", "AGENTS.md", "CONTRIBUTING.md", "LICENSE", "README.md", "docs/", "tilde.toml"],
   "nodes": {
-    "formulae": {"inputs": ["Formula/"], "command": "python3", "args": ["scripts/check_tap.py", "--kind", "Formula"]},
-    "casks": {"inputs": ["Casks/"], "command": "python3", "args": ["scripts/check_tap.py", "--kind", "Casks"]}
+    "formulae": {"inputs": ["Formula/"], "command": "sh", "args": ["scripts/brew-check.sh", "formula"]},
+    "casks": {"inputs": ["Casks/", "templates/"], "command": "sh", "args": ["scripts/brew-check.sh", "cask"]}
   }
 }

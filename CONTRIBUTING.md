@@ -14,8 +14,9 @@ This repository contains only Homebrew packaging metadata.
 generated and updated by their product release workflows; Doppel's release
 fills in `templates/doppel.rb.in`. When adding a product, give it a section in
 the README with its install command and add it to the upgrade commands. Do not
-duplicate product source in this repository. Before proposing manual packaging
-changes, run `brew style` and the relevant strict `brew audit` command.
+duplicate product source in this repository. `quality check` runs `brew style`
+on every formula and cask, and CI also audits and downloads each changed one,
+as described below.
 
 ## Quality 4 validation
 
@@ -49,11 +50,11 @@ Action changes are linted with [actionlint](https://github.com/rhysd/actionlint)
 Run `python3 -m unittest discover -s scripts -p 'test_*.py'` and
 `python3 scripts/check_tap.py` locally, or run `quality check`.
 Run `python3 scripts/quality_impact_test.py` with Quality on `PATH` to exercise
-the committed shadow policy.
-The checks compile Ruby syntax without evaluating packaging code and enforce a
-literal SHA-256 plus a matching, versioned Santiago-owned GitHub release asset
-URL. They do not download archives, install software, verify notarization, or
-replace the strict Homebrew audits required for packaging changes.
+the committed impact policy.
+The packaging task compiles Ruby syntax without evaluating packaging code and
+enforces a literal SHA-256 plus a matching, versioned Santiago-owned GitHub
+release asset URL. The Homebrew style task runs `brew style` on `Formula/` and
+`Casks/` with Homebrew's developer commands, without turning developer mode on.
 
 CI runs `quality stack check` and `quality check`. A pull request checks only
 what changed since its base: the packaging task runs when a formula, cask or
@@ -63,11 +64,22 @@ main and manual runs check the whole tap. Locally, Quality reuses a task's last
 pass while its declared inputs are unchanged; CI starts without that cache, so
 a changed checksum or upstream URL is always checked again.
 
-Quality's conservative impact graph records shadow plans alongside these
-checks; it does not execute the graph or bypass the full publication gates.
-The stable aggregate fails if either validation or planning fails, is cancelled,
-or is skipped. Superseded validation is cancelled. Product release automation
-continues to generate formulae and casks; this change publishes nothing.
+`quality-impact.json` decides which Homebrew checks a change needs. A change to
+`Formula/` selects the formulae, one to `Casks/` or `templates/` the casks, and
+one to `.github/`, `scripts/` or the Quality configuration both. Documentation,
+`tilde.toml` and `.commitlintrc.json` select neither, and any other path selects
+both. CI plans on Linux, then runs the selected nodes on macOS with
+`quality impact run`, where `scripts/brew-check.sh` runs `brew style`,
+`brew audit --strict --online` and `brew fetch --force` for each package. The
+fetch downloads the release asset and fails unless it matches the committed
+SHA-256. Nothing is installed. The script needs this checkout to be the tap
+that Homebrew loads as `santi020k/tap`, which CI arranges.
+
+The `Required checks` job fails if the checks, the plan, or a selected Homebrew
+job fails, is cancelled, or is skipped; the Homebrew job may skip only when the
+plan selected nothing. Doppel's release merges its cask pull request after that
+job passes, so keep the workflow file and job name. Superseded validation is
+cancelled. Product release automation continues to generate formulae and casks.
 To recover, revert the tooling change and rerun full packaging checks without
 changing published asset identities or formula/cask versions.
 

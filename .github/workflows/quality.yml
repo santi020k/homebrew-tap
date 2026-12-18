@@ -43,10 +43,14 @@ jobs:
         run: |
           scope=(--changed "$BASE")
           if [[ "$FULL" == true || -z "$BASE" ]]; then scope=(); fi
-          quality check --format github --require-checks "${scope[@]}"
-  impact:
-    name: Quality impact plan
+          # The macOS Homebrew job runs brew style with the audit.
+          quality check --format github --require-checks --exclude brew-style "${scope[@]}"
+  plan:
+    name: Homebrew impact plan
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      homebrew: ${{ steps.plan.outputs.homebrew }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -56,24 +60,66 @@ jobs:
         uses: ./.github/actions/setup-quality
       - name: Verify committed policy fixtures
         run: python3 scripts/quality_impact_test.py
-      - name: Record conservative committed-source plan
+      # Documentation, spelling and commit rules select nothing; a formula, cask,
+      # template, script or workflow change selects the packages it can affect.
+      - name: Plan the Homebrew checks
+        id: plan
         run: |
-          args=(--full)
-          if [[ "$FULL" != true && -n "$BASE" ]]; then
-            args=(--base "$BASE" --head HEAD --comparison merge-base)
-          fi
-          quality impact plan "${args[@]}" --format json >> "$GITHUB_STEP_SUMMARY"
+          scope=(--full)
+          if [[ "$FULL" != true && -n "$BASE" ]]; then scope=(--base "$BASE"); fi
+          quality impact plan "${scope[@]}" >> "$GITHUB_STEP_SUMMARY"
+          quality impact plan "${scope[@]}" --format json > "$RUNNER_TEMP/impact-plan.json"
+          echo "homebrew=$(jq '.selected | length > 0' "$RUNNER_TEMP/impact-plan.json")" >> "$GITHUB_OUTPUT"
+  homebrew:
+    name: Homebrew style, audit and download
+    needs: plan
+    if: needs.plan.outputs.homebrew == 'true'
+    runs-on: macos-latest
+    timeout-minutes: 20
+    env:
+      HOMEBREW_NO_ANALYTICS: 1
+      HOMEBREW_NO_AUTO_UPDATE: 1
+      HOMEBREW_NO_ENV_HINTS: 1
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      # Homebrew audits and fetches packages by name from a tap, so link this checkout
+      # where Homebrew loads santi020k/tap, as Homebrew's setup-homebrew does for taps.
+      - name: Load this checkout as santi020k/tap
+        run: |
+          tap="$(brew --repository santi020k/tap)"
+          mkdir -p "$(dirname "$tap")"
+          rm -rf "$tap"
+          ln -s "$GITHUB_WORKSPACE" "$tap"
+          # Current Homebrew loads a third-party tap only after it is trusted.
+          if brew trust --help >/dev/null 2>&1; then brew trust --tap santi020k/tap; fi
+      - name: Set up Quality
+        uses: ./.github/actions/setup-quality
+      - name: Run the selected Homebrew checks
+        run: |
+          scope=(--full)
+          if [[ "$FULL" != true && -n "$BASE" ]]; then scope=(--base "$BASE"); fi
+          quality impact run "${scope[@]}" \
+            --plan "$RUNNER_TEMP/impact-plan.json" --results "$RUNNER_TEMP/impact-results.json"
+          quality impact verify \
+            --plan "$RUNNER_TEMP/impact-plan.json" --results "$RUNNER_TEMP/impact-results.json"
   gate:
     name: Required checks
     if: always()
-    needs: [checks, impact]
+    needs: [checks, plan, homebrew]
     runs-on: ubuntu-latest
     steps:
-      - name: Require both checks
+      - name: Require every selected check
         env:
           CHECKS: ${{ needs.checks.result }}
-          IMPACT: ${{ needs.impact.result }}
+          PLAN: ${{ needs.plan.result }}
+          HOMEBREW: ${{ needs.homebrew.result }}
+          HOMEBREW_SELECTED: ${{ needs.plan.outputs.homebrew }}
         run: |
-          for result in "$CHECKS" "$IMPACT"; do
+          # The Homebrew job may skip only when the plan selected no formula or cask.
+          if [[ "$HOMEBREW" == skipped && "$HOMEBREW_SELECTED" == false ]]; then HOMEBREW=success; fi
+          for result in "$CHECKS" "$PLAN" "$HOMEBREW"; do
             [[ "$result" == success ]] || exit 1
           done
