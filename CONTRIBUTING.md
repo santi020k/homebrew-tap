@@ -4,15 +4,18 @@
 
 Terminal product source, tests, and release archives live in
 [santi020k/santi020k-theme](https://github.com/santi020k/santi020k-theme).
-Coolstead source and release automation are maintained separately, while its
-public binaries live in
-[santi020k/coolstead-releases](https://github.com/santi020k/coolstead-releases).
+Coolstead and Doppel source and release automation are maintained separately,
+while their public binaries live in
+[santi020k/coolstead-releases](https://github.com/santi020k/coolstead-releases)
+and [santi020k/doppel-releases](https://github.com/santi020k/doppel-releases).
 This repository contains only Homebrew packaging metadata.
 
-`Formula/santi020k-terminal.rb` and `Casks/coolstead.rb` are generated and
-updated by their product release workflows. Do not duplicate product source in
-this repository. Before proposing manual packaging changes, run `brew style`
-and the relevant strict `brew audit` command.
+`Formula/santi020k-terminal.rb`, `Casks/coolstead.rb`, and `Casks/doppel.rb` are
+generated and updated by their product release workflows; Doppel's release
+fills in `templates/doppel.rb.in`. When adding a product, give it a section in
+the README with its install command and add it to the upgrade commands. Do not
+duplicate product source in this repository. Before proposing manual packaging
+changes, run `brew style` and the relevant strict `brew audit` command.
 
 ## Quality v2 validation
 

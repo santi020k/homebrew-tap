@@ -4,6 +4,11 @@ Homebrew formulae and casks for apps and developer tools by Santiago Molina.
 Each package has its own website; this tap only handles installing and
 upgrading it.
 
+If Homebrew asks you to trust a package, review it and trust only that package
+with `brew trust --formula santi020k/tap/<name>` or
+`brew trust --cask santi020k/tap/<name>`, not the whole tap. Older Homebrew
+versions without `brew trust` skip this step.
+
 ## Santi020k Terminal
 
 Terminal colors, Starship prompt, and curated shell setup.
@@ -34,12 +39,25 @@ Requires macOS 14 Sonoma or later.
 brew install --cask santi020k/tap/coolstead
 ```
 
+## Doppel
+
+Run separate copies of Mac apps side by side, each with its own profile name
+and Dock badge. The cask installs `Doppel.app` and the `doppel` CLI. Requires an
+Apple silicon Mac with macOS 14 Sonoma or later.
+[Website](https://doppel.santi020k.com/) ·
+[User guide](https://doppel.santi020k.com/guide/) ·
+[Releases](https://github.com/santi020k/doppel-releases)
+
+```sh
+brew install --cask santi020k/tap/doppel
+```
+
 ## Upgrade
 
 ```sh
 brew update
 brew upgrade santi020k-terminal
-brew upgrade --cask coolstead
+brew upgrade --cask coolstead doppel
 santi020k-terminal update
 ```
 
