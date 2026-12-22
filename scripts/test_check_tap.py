@@ -1,13 +1,25 @@
+import hashlib
+import io
 import os
 from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 
-from check_tap import ROOT, check, select, validate_identity
+from check_tap import ROOT, check, select, validate_identity, verify_download
 
 
 class TapChecks(unittest.TestCase):
+    def test_download_checks_all_bytes_and_rejects_a_mismatch(self):
+        payload = b"a" * (1024 * 1024) + b"b"
+        url, _ = validate_identity((ROOT / "Casks/coolstead.rb").read_text())
+        self.assertNotIn("#{version}", url)
+        with patch("check_tap.urlopen", side_effect=lambda *args, **kwargs: io.BytesIO(payload)):
+            verify_download(url, hashlib.sha256(payload).hexdigest())
+            with self.assertRaisesRegex(ValueError, "SHA-256"):
+                verify_download(url, hashlib.sha256(payload[:-1]).hexdigest())
+
     def test_current_identities(self):
         for path in (ROOT / "Formula").glob("*.rb"):
             validate_identity(path.read_text())

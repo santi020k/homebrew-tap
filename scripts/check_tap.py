@@ -1,11 +1,13 @@
 """Validate packaging source without loading or installing formulae/casks."""
 import argparse
+import hashlib
 import os
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import re
 import subprocess
 from urllib.parse import urlsplit
+from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -60,14 +62,26 @@ def validate_identity(text):
     filename = parsed.path.rsplit("/", 1)[1]
     if not re.search(r"(?<![0-9.])" + re.escape(version) + r"(?![0-9]|\.[0-9])", filename):
         raise ValueError("Asset filename must identify the same release version")
+    return url, checksums[0]
 
 
-def check(root, path):
+def verify_download(url, expected):
+    digest = hashlib.sha256()
+    with urlopen(url, timeout=60) as response:
+        for block in iter(lambda: response.read(1024 * 1024), b""):
+            digest.update(block)
+    if digest.hexdigest() != expected:
+        raise ValueError(f"Release download does not match the committed SHA-256 for {url}")
+
+
+def check(root, path, downloads=False):
     file = root / path
     if file.is_symlink():
         raise ValueError("Packaging sources must not be symlinks")
-    validate_identity(file.read_text())
+    url, checksum = validate_identity(file.read_text())
     subprocess.run(["ruby", "-c", str(file)], check=True)
+    if downloads:
+        verify_download(url, checksum)
     return path
 
 
@@ -76,6 +90,7 @@ def main():
     parser.add_argument("--base")
     parser.add_argument("--head", default="HEAD")
     parser.add_argument("--kind", choices=["Formula", "Casks"])
+    parser.add_argument("--downloads", action="store_true")
     args = parser.parse_args()
     paths = select(ROOT, args.base, args.head)
     if args.kind:
@@ -83,7 +98,7 @@ def main():
     if not sources(ROOT):
         raise ValueError("Tap contains no packaging sources")
     with ThreadPoolExecutor(max_workers=2) as executor:
-        for path in executor.map(lambda path: check(ROOT, path), paths):
+        for path in executor.map(lambda path: check(ROOT, path, args.downloads), paths):
             print("Validated " + path)
     print(f"Validated {len(paths)} packaging source(s); no packages installed")
 

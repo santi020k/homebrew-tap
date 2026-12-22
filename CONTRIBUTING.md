@@ -51,6 +51,12 @@ Run `python3 -m unittest discover -s scripts -p 'test_*.py'` and
 `python3 scripts/check_tap.py` locally, or run `quality check`.
 Run `python3 scripts/quality_impact_test.py` with Quality on `PATH` to exercise
 the committed impact policy.
+
+Run `quality ci local` for the complete pre-push gate. It checks the tool versions,
+runs the repository checks and impact fixtures, then streams the public release
+downloads and checks their SHA-256 digests against this checkout. This works even
+when Homebrew loads a different checkout. CI also runs Homebrew's strict online
+audit in a disposable runner where it can link and trust the proposed tap.
 The packaging task compiles Ruby syntax without evaluating packaging code and
 enforces a literal SHA-256 plus a matching, versioned Santiago-owned GitHub
 release asset URL. The Homebrew style task runs `brew style` on `Formula/` and

@@ -51,6 +51,15 @@ hooks:
         args: [diff, --check, HEAD, --]
   pre-push:
     steps:
+      - name: Check tool versions
+        command: quality
+        args: [stack, check]
       - name: Run repository quality checks
         command: quality
-        args: [check]
+        args: [check, --require-checks, --fail-fast]
+      - name: Verify the impact policy
+        command: python3
+        args: [scripts/quality_impact_test.py]
+      - name: Verify release downloads against the proposed checksums
+        command: python3
+        args: [scripts/check_tap.py, --downloads]
