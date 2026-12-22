@@ -1,4 +1,18 @@
-# Santi020k Homebrew Tap
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/hero-dark.svg">
+    <img src="docs/assets/readme/hero-light.svg" alt="Santi020k Terminal, Coolstead and Doppel" width="1200">
+  </picture>
+</p>
+
+<h1 align="center">Santi020k Homebrew Tap</h1>
+
+<p align="center">
+  <a href="#santi020k-terminal">Terminal</a> ·
+  <a href="#coolstead">Coolstead</a> ·
+  <a href="#doppel">Doppel</a> ·
+  <a href="#upgrade">Upgrade</a>
+</p>
 
 Homebrew formulae and casks for apps and developer tools by Santiago Molina.
 Each package has its own website; this tap only handles installing and

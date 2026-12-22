@@ -1,48 +1,71 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440" role="img" aria-labelledby="readme-title readme-description">
-  <title id="readme-title">Santi020k Homebrew Tap — One tap. Two tools.</title>
-  <desc id="readme-description">Equal side-by-side cards for Santi020k Terminal and Coolstead, with each project's purpose and independent Homebrew install command.</desc>
-  <!-- Palette and canonical owner mark follow santi020k-theme/docs/brand-guidelines.md. -->
-  <rect x="1" y="1" width="1198" height="438" rx="24" fill="#0a0a0a" stroke="#333333"/>
-  <svg x="48" y="28" width="32" height="32" viewBox="0 0 128 128" aria-hidden="true">
-    <rect width="128" height="128" rx="28" fill="#5a0fdb"/>
-    <path d="M40 44L64 64L40 84" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M74 84H96" stroke="#ffffff" stroke-width="12" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title description" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif">
+  <title id="title">Santi020k Homebrew Tap</title>
+  <desc id="description">Santi020k Terminal, Coolstead and Doppel.</desc>
+  <rect width="1200" height="360" fill="#161619"/>
+  <svg x="128" y="65" width="144" height="144" viewBox="0 0 80 80" aria-hidden="true">
+    <rect width="80" height="80" rx="18" fill="#5A0FDB"/>
+  <path fill="#FFFFFF" d="M24.75396 20.20372L42.25396 35.20372A5 5 0 0 1 42.25396 42.79628L24.75396 57.79628A5 5 0 0 1 18.24604 50.20372L30.43125 39.75926A1 1 0 0 0 30.43125 38.24074L18.24604 27.79628A5 5 0 0 1 24.75396 20.20372Z"/>
+  <path fill="#FFFFFF" d="M44 49.5H60.5A4.75 4.75 0 0 1 60.5 59H35.25A1 1 0 0 1 34.59921 57.24074L43.34921 49.74074A1 1 0 0 1 44 49.5Z"/>
   </svg>
-  <g font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif">
-    <text x="96" y="50" fill="#945df4" font-size="13" font-weight="600" letter-spacing="2">SANTI020K / HOMEBREW</text>
-    <text x="48" y="128" fill="#dadada" font-size="64" font-weight="700" letter-spacing="-2">One tap<tspan fill="#945df4">.</tspan> Two tools<tspan fill="#945df4">.</tspan></text>
-    <text x="50" y="164" fill="#7e7e7e" font-size="22">Santi020k Terminal and Coolstead. Choose either. Or both.</text>
-    <g id="terminal-card">
-      <rect x="48" y="196" width="536" height="180" rx="18" fill="#141414" stroke="#333333"/>
-      <text x="76" y="225" fill="#7e7e7e" font-size="11" font-weight="600" letter-spacing="1.5">FORMULA / SHELL + THEMES</text>
-      <text x="76" y="263" fill="#dadada" font-size="30" font-weight="700" letter-spacing="-.6">Santi020k Terminal</text>
-      <text x="76" y="289" fill="#7e7e7e" font-size="16">Colors, prompts, and shell integration.</text>
-      <path d="M76 308H556" stroke="#333333"/>
-      <g font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="15">
-        <text x="76" y="335" fill="#dadada">brew install \</text>
-        <text x="76" y="358" fill="#945df4">santi020k/tap/santi020k-terminal</text>
-      </g>
-      <g fill="none" stroke="#945df4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <rect x="516" y="215" width="38" height="30" rx="6"/>
-        <path d="M525 224L531 230L525 236M537 236H545"/>
+  <text x="200" y="282" font-size="33" font-weight="650" fill="#f4f4f6" text-anchor="middle" letter-spacing="-.7">Santi020k Terminal</text>
+  <svg x="528" y="65" width="144" height="144" viewBox="0 0 64 64" aria-hidden="true">
+    <rect width="64" height="64" rx="14" fill="#342039"/>
+    <g fill="#FFF5DF">
+      <path id="blade" d="M28 25C24.5 17.5 27.3 9.5 33 9.5c6.6 0 12.4 3.2 16 8 .7 1 .3 1.8-.9 1.8-6.6-.2-11 2.5-14.1 7-1.7 2.4-4.7 1.7-6-1.3Z"/>
+      <use xlink:href="#blade" transform="rotate(120 32 32)"/>
+      <use xlink:href="#blade" transform="rotate(240 32 32)"/>
+    </g>
+    <circle cx="32" cy="32" r="3.6" fill="#FF9274"/>
+  </svg>
+  <text x="600" y="282" font-size="33" font-weight="650" fill="#f4f4f6" text-anchor="middle" letter-spacing="-.7">Coolstead</text>
+  <svg x="928" y="65" width="144" height="144" viewBox="100 100 824 824" aria-hidden="true">
+    <defs>
+      <linearGradient id="tile" x1="0" y1="0" x2=".08" y2="1">
+        <stop offset="0" stop-color="#8550ff"/>
+        <stop offset=".5" stop-color="#6d29e3"/>
+        <stop offset="1" stop-color="#5520bc"/>
+      </linearGradient>
+      <linearGradient id="lavender" x1="0" y1="0" x2=".2" y2="1">
+        <stop offset="0" stop-color="#e0ceff"/>
+        <stop offset=".5" stop-color="#c4a9ff"/>
+        <stop offset="1" stop-color="#b397fa"/>
+      </linearGradient>
+      <linearGradient id="pearl" x1=".2" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffffff"/>
+        <stop offset=".5" stop-color="#faf9ff"/>
+        <stop offset="1" stop-color="#e8defa"/>
+      </linearGradient>
+      <linearGradient id="overlap" x1="0" y1="0" x2=".32" y2="1">
+        <stop offset="0" stop-color="#c5aaff"/>
+        <stop offset=".5" stop-color="#9667ff"/>
+        <stop offset="1" stop-color="#7641ed"/>
+      </linearGradient>
+      <linearGradient id="rim" x1="0" y1="0" x2=".26" y2="1">
+        <stop offset="0" stop-color="#fff" stop-opacity=".72"/>
+        <stop offset=".5" stop-color="#fff" stop-opacity=".04"/>
+        <stop offset="1" stop-color="#fff" stop-opacity=".32"/>
+      </linearGradient>
+      <filter id="lift" x="-35%" y="-35%" width="170%" height="190%" color-interpolation-filters="sRGB">
+        <feDropShadow dx="0" dy="15" stdDeviation="15" flood-color="#140335" flood-opacity=".25"/>
+      </filter>
+      <rect id="left" x="215" y="291" width="350" height="452" rx="63" transform="rotate(-18 390 517)"/>
+      <rect id="right" x="459" y="291" width="350" height="452" rx="63" transform="rotate(18 634 517)"/>
+      <clipPath id="left-clip"><use xlink:href="#left"/></clipPath>
+    </defs>
+    <path fill="url(#tile)"
+          d="M385 100H639C732 100 785 100 839 137C875 162 902 200 915 247C924 282 924 328 924 385V639
+             C924 732 924 785 887 839C862 875 824 902 777 915C742 924 696 924 639 924H385
+             C292 924 239 924 185 887C149 862 122 824 109 777C100 742 100 696 100 639V385
+             C100 292 100 239 137 185C162 149 200 122 247 109C282 100 328 100 385 100Z"/>
+    <g filter="url(#lift)">
+      <use xlink:href="#left" fill="url(#lavender)"/>
+      <use xlink:href="#right" fill="url(#pearl)"/>
+      <g clip-path="url(#left-clip)"><use xlink:href="#right" fill="url(#overlap)"/></g>
+      <g fill="none" stroke="url(#rim)" stroke-width="4">
+        <use xlink:href="#left"/>
+        <use xlink:href="#right"/>
       </g>
     </g>
-    <g id="coolstead-card">
-      <rect x="616" y="196" width="536" height="180" rx="18" fill="#141414" stroke="#333333"/>
-      <text x="644" y="225" fill="#7e7e7e" font-size="11" font-weight="600" letter-spacing="1.5">CASK / macOS THERMALS</text>
-      <text x="644" y="263" fill="#dadada" font-size="30" font-weight="700" letter-spacing="-.6">Coolstead</text>
-      <text x="644" y="289" fill="#7e7e7e" font-size="16">Thermal monitoring. Optional fan control.</text>
-      <path d="M644 308H1124" stroke="#333333"/>
-      <g font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="15">
-        <text x="644" y="335" fill="#dadada">brew install --cask \</text>
-        <text x="644" y="358" fill="#945df4">santi020k/tap/coolstead</text>
-      </g>
-      <g fill="none" stroke="#945df4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M1104 219A5 5 0 0 1 1114 219V232A10 10 0 1 1 1104 232ZM1109 224V239"/>
-        <circle cx="1109" cy="239" r="3" fill="#945df4" stroke="none"/>
-      </g>
-    </g>
-    <text x="50" y="414" fill="#7e7e7e" font-size="14">Independent installs. Shared tap.</text>
-    <text x="1150" y="414" text-anchor="end" fill="#7e7e7e" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="14">brew tap santi020k/tap</text>
-  </g>
+  </svg>
+  <text x="1000" y="282" font-size="33" font-weight="650" fill="#f4f4f6" text-anchor="middle" letter-spacing="-.7">Doppel</text>
 </svg>
