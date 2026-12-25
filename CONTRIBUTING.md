@@ -21,13 +21,13 @@ as described below.
 ## Quality 4 validation
 
 This tap is unversioned: tooling changes target `main` through the normal pull
-request workflow, not a new application release. Quality is pinned to 4.5.1 in
+request workflow, not a new application release. Quality is pinned to 4.6.0 in
 `.quality-version`. Install that release with:
 
 ```sh
 curl --proto '=https' --tlsv1.2 -fsSL \
-  https://raw.githubusercontent.com/santi020k/quality/v4.5.1/install.sh \
-  | sh -s -- santi020k/quality v4.5.1
+  https://raw.githubusercontent.com/santi020k/quality/v4.6.0/install.sh \
+  | sh -s -- santi020k/quality v4.6.0
 ```
 
 CI installs the same release through `santi020k/quality/actions/setup-quality`, which

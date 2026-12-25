@@ -25,7 +25,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - name: Set up Quality
-        uses: santi020k/quality/actions/setup-quality@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
+        uses: santi020k/quality/actions/setup-quality@be1ea8337496156d502aa213df69ec4a28a06f2a # v4.6.0
       # Installs the checksum-verified Tilde release and leaves the check to Quality.
       - name: Set up Tilde
         uses: santi020k/tilde@06ea6cd9dba551187af7b150ece83ed80ea2006a # v1.1.0
@@ -57,7 +57,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - name: Set up Quality
-        uses: santi020k/quality/actions/setup-quality@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
+        uses: santi020k/quality/actions/setup-quality@be1ea8337496156d502aa213df69ec4a28a06f2a # v4.6.0
       - name: Verify committed policy fixtures
         run: python3 scripts/quality_impact_test.py
       # Documentation, spelling and commit rules select nothing; a formula, cask,
@@ -96,7 +96,7 @@ jobs:
           # Current Homebrew loads a third-party tap only after it is trusted.
           if brew trust --help >/dev/null 2>&1; then brew trust --tap santi020k/tap; fi
       - name: Set up Quality
-        uses: santi020k/quality/actions/setup-quality@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
+        uses: santi020k/quality/actions/setup-quality@be1ea8337496156d502aa213df69ec4a28a06f2a # v4.6.0
       - name: Run the selected Homebrew checks
         run: |
           scope=(--full)
