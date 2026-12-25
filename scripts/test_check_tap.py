@@ -1,13 +1,25 @@
+import hashlib
+import io
 import os
 from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 
-from check_tap import ROOT, check, select, validate_identity
+from check_tap import ROOT, check, select, validate_identity, verify_download
 
 
 class TapChecks(unittest.TestCase):
+    def test_download_checks_all_bytes_and_rejects_a_mismatch(self):
+        payload = b"a" * (1024 * 1024) + b"b"
+        url, _ = validate_identity((ROOT / "Casks/coolstead.rb").read_text())
+        self.assertNotIn("#{version}", url)
+        with patch("check_tap.urlopen", side_effect=lambda *args, **kwargs: io.BytesIO(payload)):
+            verify_download(url, hashlib.sha256(payload).hexdigest())
+            with self.assertRaisesRegex(ValueError, "SHA-256"):
+                verify_download(url, hashlib.sha256(payload[:-1]).hexdigest())
+
     def test_current_identities(self):
         for path in (ROOT / "Formula").glob("*.rb"):
             validate_identity(path.read_text())
@@ -69,13 +81,18 @@ class TapChecks(unittest.TestCase):
 
     def test_gate_rejects_selected_skips_and_failures(self):
         workflow = (ROOT / ".github/workflows/quality.yml").read_text()
-        script = workflow.split("          for result in ")[-1]
-        script = "for result in " + script
+        block = workflow.split("      - name: Require every selected check\n")[1].split("        run: |\n")[1]
+        script = "\n".join(line[10:] for line in block.split("\n") if line.startswith(" " * 10))
+        jobs = ("CHECKS", "PLAN", "HOMEBREW")
         for value in ("success", "failure", "cancelled", "skipped", ""):
-            for name in ("PACKAGING", "IMPACT"):
-                env = {**os.environ, "PACKAGING": "success", "IMPACT": "success", name: value}
-                result = subprocess.run(["bash", "-e", "-c", script], env=env, capture_output=True)
-                self.assertEqual(result.returncode == 0, value == "success")
+            for name in jobs:
+                for selected in ("true", "false", ""):
+                    env = {**os.environ, **{job: "success" for job in jobs}, name: value,
+                           "HOMEBREW_SELECTED": selected}
+                    result = subprocess.run(["bash", "-e", "-c", script], env=env, capture_output=True)
+                    passes = value == "success" or (name == "HOMEBREW" and value == "skipped" and selected == "false")
+                    with self.subTest(job=name, result=value, selected=selected):
+                        self.assertEqual(result.returncode == 0, passes)
 
     def test_symlink_rejected(self):
         with tempfile.TemporaryDirectory() as directory:

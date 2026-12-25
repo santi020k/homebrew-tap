@@ -7,7 +7,7 @@ cask "doppel" do
 
   url "https://github.com/santi020k/doppel-releases/releases/download/v#{version}/Doppel-#{version}.zip"
   name "Doppel"
-  desc "Run separate copies of Mac apps side by side"
+  desc "Run separate copies of apps side by side"
   homepage "https://doppel.santi020k.com/"
 
   depends_on arch: :arm64

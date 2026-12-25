@@ -1,30 +1,70 @@
 # yaml-language-server: $schema=https://quality.santi020k.com/quality.schema.json
 version: 1
+stack:
+  required: [quality, commitprompt, tilde]
 output: pretty
+tools:
+  actionlint:
+    enabled: true
+    required: true
+  tilde:
+    enabled: true
+    required: true
 tasks:
   tap:
     name: Validate packaging syntax and upstream identity
     command: python3
     args: [scripts/check_tap.py]
     required: true
-    extensions: [rb, py]
+    inputs: [Formula/, Casks/, scripts/check_tap.py]
     parser: generic
   fixtures:
     name: Validate conservative selection and identity failures
     command: python3
     args: [-m, unittest, discover, -s, scripts, -p, "test_*.py"]
     required: true
-    extensions: [rb, py]
+    inputs: [Formula/, Casks/, scripts/]
+    parser: generic
+  brew-style:
+    name: Homebrew style
+    command: brew
+    args: [style, Formula, Casks]
+    env:
+      HOMEBREW_DEVELOPER: "1"
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_ANALYTICS: "1"
+      HOMEBREW_NO_ENV_HINTS: "1"
+    required: true
+    inputs: [Formula/, Casks/]
     parser: generic
 hooks:
+  pre-commit:
+    steps:
+      - name: Check changed files
+        command: quality
+        args: [check, --changed]
   commit-msg:
     steps:
       - name: Validate commit message
-        command: commitprompt
-        args: [validate, --input]
+        command: quality
+        args: [commit, check]
         pass_hook_args: true
+  pre-pull:
+    steps:
+      - name: Check local changes for whitespace errors
+        command: git
+        args: [diff, --check, HEAD, --]
   pre-push:
     steps:
+      - name: Check tool versions
+        command: quality
+        args: [stack, check]
       - name: Run repository quality checks
         command: quality
-        args: [check]
+        args: [check, --require-checks, --fail-fast]
+      - name: Verify the impact policy
+        command: python3
+        args: [scripts/quality_impact_test.py]
+      - name: Verify release downloads against the proposed checksums
+        command: python3
+        args: [scripts/check_tap.py, --downloads]

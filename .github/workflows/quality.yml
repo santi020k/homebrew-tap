@@ -9,63 +9,117 @@ permissions:
 concurrency:
   group: tap-quality-${{ github.ref }}
   cancel-in-progress: true
+env:
+  # Pull requests check what changed since their base. Release branches, pushes to main
+  # and manual runs check everything.
+  BASE: ${{ github.event.pull_request.base.sha }}
+  FULL: ${{ github.event_name != 'pull_request' || startsWith(github.head_ref, 'release/') }}
 jobs:
-  packaging:
-    name: Packaging validation
+  checks:
+    name: Quality checks
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Test selection and identity failures
-        run: python3 -m unittest discover -s scripts -p 'test_*.py'
-      - name: Validate affected packaging sources
-        env:
-          BASE: ${{ github.event.pull_request.base.sha }}
-          BRANCH: ${{ github.head_ref }}
+      - name: Set up Quality
+        uses: santi020k/quality/actions/setup-quality@be1ea8337496156d502aa213df69ec4a28a06f2a # v4.6.0
+      # Installs the checksum-verified Tilde release and leaves the check to Quality.
+      - name: Set up Tilde
+        uses: santi020k/tilde@06ea6cd9dba551187af7b150ece83ed80ea2006a # v1.1.0
+        with:
+          args: ""
+      - name: Install actionlint
         run: |
-          args=()
-          if [[ "$GITHUB_EVENT_NAME" == pull_request && -n "$BASE" && "$BRANCH" != release/* ]]; then
-            args=(--base "$BASE" --head HEAD)
-          fi
-          python3 scripts/check_tap.py "${args[@]}"
-  impact:
-    name: Quality v2 shadow plan
+          go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+      # Offline: fails on an outdated, incompatible or deprecated santi020k tool, or on
+      # missing setup. It compares the repository with the versions this Quality recommends.
+      - name: Check santi020k tool versions
+        run: quality stack check
+      - name: Check the repository
+        run: |
+          scope=(--changed "$BASE")
+          if [[ "$FULL" == true || -z "$BASE" ]]; then scope=(); fi
+          # The macOS Homebrew job runs brew style with the audit.
+          quality check --format github --require-checks --exclude brew-style "${scope[@]}"
+  plan:
+    name: Homebrew impact plan
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      homebrew: ${{ steps.plan.outputs.homebrew }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Install pinned Quality
-        run: |
-          curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/santi020k/quality/ff490e9efbd5fdfbdb1e6c404f1741d04c57f585/install.sh -o "$RUNNER_TEMP/install-quality.sh"
-          QUALITY_INSTALL_DIR="$RUNNER_TEMP/quality-bin" sh "$RUNNER_TEMP/install-quality.sh" santi020k/quality v2.0.0
-          echo "$RUNNER_TEMP/quality-bin" >> "$GITHUB_PATH"
+      - name: Set up Quality
+        uses: santi020k/quality/actions/setup-quality@be1ea8337496156d502aa213df69ec4a28a06f2a # v4.6.0
       - name: Verify committed policy fixtures
         run: python3 scripts/quality_impact_test.py
-      - name: Record conservative committed-source plan
-        env:
-          BASE: ${{ github.event.pull_request.base.sha }}
-          BRANCH: ${{ github.head_ref }}
+      # Documentation, spelling and commit rules select nothing; a formula, cask,
+      # template, script or workflow change selects the packages it can affect.
+      - name: Plan the Homebrew checks
+        id: plan
         run: |
-          args=(--full)
-          if [[ "$GITHUB_EVENT_NAME" == pull_request && -n "$BASE" && "$BRANCH" != release/* ]]; then
-            args=(--base "$BASE" --head HEAD --comparison merge-base)
-          fi
-          quality impact plan "${args[@]}" --format json >> "$GITHUB_STEP_SUMMARY"
+          scope=(--full)
+          if [[ "$FULL" != true && -n "$BASE" ]]; then scope=(--base "$BASE"); fi
+          quality impact plan "${scope[@]}" >> "$GITHUB_STEP_SUMMARY"
+          quality impact plan "${scope[@]}" --format json > "$RUNNER_TEMP/impact-plan.json"
+          echo "homebrew=$(jq '.selected | length > 0' "$RUNNER_TEMP/impact-plan.json")" >> "$GITHUB_OUTPUT"
+  homebrew:
+    name: Homebrew style, audit and download
+    needs: plan
+    if: needs.plan.outputs.homebrew == 'true'
+    runs-on: macos-latest
+    timeout-minutes: 20
+    env:
+      HOMEBREW_NO_ANALYTICS: 1
+      HOMEBREW_NO_AUTO_UPDATE: 1
+      HOMEBREW_NO_ENV_HINTS: 1
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      # Homebrew audits and fetches packages by name from a tap, so link this checkout
+      # where Homebrew loads santi020k/tap, as Homebrew's setup-homebrew does for taps.
+      - name: Load this checkout as santi020k/tap
+        run: |
+          tap="$(brew --repository santi020k/tap)"
+          mkdir -p "$(dirname "$tap")"
+          rm -rf "$tap"
+          ln -s "$GITHUB_WORKSPACE" "$tap"
+          # Current Homebrew loads a third-party tap only after it is trusted.
+          if brew trust --help >/dev/null 2>&1; then brew trust --tap santi020k/tap; fi
+      - name: Set up Quality
+        uses: santi020k/quality/actions/setup-quality@be1ea8337496156d502aa213df69ec4a28a06f2a # v4.6.0
+      - name: Run the selected Homebrew checks
+        run: |
+          scope=(--full)
+          if [[ "$FULL" != true && -n "$BASE" ]]; then scope=(--base "$BASE"); fi
+          quality impact run "${scope[@]}" \
+            --plan "$RUNNER_TEMP/impact-plan.json" --results "$RUNNER_TEMP/impact-results.json"
+          quality impact verify \
+            --plan "$RUNNER_TEMP/impact-plan.json" --results "$RUNNER_TEMP/impact-results.json"
   gate:
     name: Required checks
     if: always()
-    needs: [packaging, impact]
+    needs: [checks, plan, homebrew]
     runs-on: ubuntu-latest
     steps:
-      - name: Require both checks
+      - name: Require every selected check
         env:
-          PACKAGING: ${{ needs.packaging.result }}
-          IMPACT: ${{ needs.impact.result }}
+          CHECKS: ${{ needs.checks.result }}
+          PLAN: ${{ needs.plan.result }}
+          HOMEBREW: ${{ needs.homebrew.result }}
+          HOMEBREW_SELECTED: ${{ needs.plan.outputs.homebrew }}
         run: |
-          for result in "$PACKAGING" "$IMPACT"; do
+          # The Homebrew job may skip only when the plan selected no formula or cask.
+          if [[ "$HOMEBREW" == skipped && "$HOMEBREW_SELECTED" == false ]]; then HOMEBREW=success; fi
+          for result in "$CHECKS" "$PLAN" "$HOMEBREW"; do
             [[ "$result" == success ]] || exit 1
           done
